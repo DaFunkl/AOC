@@ -1,5 +1,6 @@
 package de.monx.aoc.year25;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -16,9 +17,10 @@ public class Y25D09 extends Day {
 			.sorted(new Comparator<long[]>() {
 				@Override
 				public int compare(long[] o1, long[] o2) {
-					return Long.compare((o1[0] + o1[1]), (o2[0] + o2[1]));
+					return Long.compare((o1[0] * o1[1]), (o2[0] * o2[1]));
 				}
 			}).toList();
+	List<long[]> in2 = new ArrayList<>();
 
 	@Override
 	public Object part1() {
@@ -40,11 +42,14 @@ public class Y25D09 extends Day {
 
 	@Override
 	public Object part2() {
+		Set<Integer> seen = new HashSet<>();
 		Map<Integer, Set<Integer>> pol = new HashMap<>();
 		for (int i = 0; i < in.size(); i++) {
 			var pi = in.get(i);
+			seen.add(i);
 			dots.add(pi[0] + "," + pi[1]);
 			for (int j = in.size() - 1; j > i; j--) {
+				seen.add(j);
 				var pj = in.get(j);
 				if (pi[0] != pj[0] && pi[1] != pj[1]) {
 					continue;
@@ -53,10 +58,13 @@ public class Y25D09 extends Day {
 				pol.get(i).add(j);
 			}
 		}
+		for (var i : seen) {
+			in2.add(in.get(i));
+		}
 		long max = 0;
-		for (int i = 0; i < in.size(); i++) {
+		for (int i = 0; i < in2.size(); i++) {
 			var pi = in.get(i);
-			for (int j = i + 1; j < in.size(); j++) {
+			for (int j = i + 1; j < in2.size(); j++) {
 				var pj = in.get(j);
 				if (!isAreaInPol(pi, pj, pol)) {
 					continue;
@@ -72,10 +80,10 @@ public class Y25D09 extends Day {
 
 	boolean isAreaInPol(long[] pi, long[] pj, Map<Integer, Set<Integer>> pol) {
 		long[][] corners = { //
-				new long[] { Math.min(pi[0], pj[0]), Math.min(pi[1], pj[1]) }, //
-				new long[] { Math.min(pi[0], pj[0]), Math.max(pi[1], pj[1]) }, //
-				new long[] { Math.max(pi[0], pj[0]), Math.min(pi[1], pj[1]) }, //
-				new long[] { Math.max(pi[0], pj[0]), Math.max(pi[1], pj[1]) } //
+				new long[] { Math.min(pi[0], pj[0]), Math.min(pi[1], pj[1]) }, // ul
+				new long[] { Math.min(pi[0], pj[0]), Math.max(pi[1], pj[1]) }, // ur
+				new long[] { Math.max(pi[0], pj[0]), Math.max(pi[1], pj[1]) }, // dr
+				new long[] { Math.max(pi[0], pj[0]), Math.min(pi[1], pj[1]) } // dl
 		};
 		for (var c : corners) {
 			if (!isDotInPoly(c, pol)) {

@@ -11,10 +11,11 @@ import de.monx.aoc.year22.Y22;
 import de.monx.aoc.year23.Y23;
 import de.monx.aoc.year24.Y24;
 import de.monx.aoc.year25.Y25;
+import de.monx.aoc.year26.Y26;
 
 public class App {
-	static int year = 25;
-	static int day = 9;
+	static int year = 26;
+	static int day = 04;
 
 	public static void main(String[] args) {
 		System.out.println("Year: " + year + ", Day: " + day);
@@ -47,6 +48,7 @@ public class App {
 			case 23: new Y23(day);break;
 			case 24: new Y24(day);break;
 			case 25: new Y25(day);break;
+			case 26: new Y26(day);break;
 			default: break;
 		} // @formatter:on
 	}
