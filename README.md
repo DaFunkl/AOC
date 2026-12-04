@@ -1,5 +1,15 @@
 # AOC
 
+## [AOC: 2026](https://adventofcode.com/2026)  
+Status: wip
+
+| Day 1 - 3  | Day 4 - 6 | Day 7 - 9 |  Day 10 - 12 |
+| ------------- | ------------- |  ------------- | ------------- |
+| [Day 1](https://github.com/DaFunkl/AOC/blob/main/src/main/java/de/monx/aoc/year26/Y26D01.java) | [Day 4](https://github.com/DaFunkl/AOC/blob/main/src/main/java/de/monx/aoc/year26/Y26D04.java) | [Day 07](https://github.com/DaFunkl/AOC/blob/main/src/main/java/de/monx/aoc/year26/Y26D07.java) | [Day 10](https://github.com/DaFunkl/AOC/blob/main/src/main/java/de/monx/aoc/year26/Y26D11.java) | 
+| [Day 2](https://github.com/DaFunkl/AOC/blob/main/src/main/java/de/monx/aoc/year26/Y26D02.java) | [Day 5](https://github.com/DaFunkl/AOC/blob/main/src/main/java/de/monx/aoc/year26/Y26D05.java) | [Day 08](https://github.com/DaFunkl/AOC/blob/main/src/main/java/de/monx/aoc/year26/Y26D08.java) | [Day 11](https://github.com/DaFunkl/AOC/blob/main/src/main/java/de/monx/aoc/year26/Y26D10.java) | 
+| [Day 3](https://github.com/DaFunkl/AOC/blob/main/src/main/java/de/monx/aoc/year26/Y26D03.java) | [Day 6](https://github.com/DaFunkl/AOC/blob/main/src/main/java/de/monx/aoc/year26/Y26D06.java) | [Day 09](https://github.com/DaFunkl/AOC/blob/main/src/main/java/de/monx/aoc/year26/Y26D09.java) | [Day 12](https://github.com/DaFunkl/AOC/blob/main/src/main/java/de/monx/aoc/year26/Y26D12.java) | 
+
+
 ## [AOC: 2025](https://adventofcode.com/2025)  
 Status: wip
 
