@@ -1,8 +1,6 @@
 package de.monx.aoc.year26;
 
 import java.util.ArrayDeque;
-import java.util.HashSet;
-import java.util.Set;
 
 import de.monx.aoc.util.Day;
 
@@ -17,13 +15,11 @@ public class Y26D05 extends Day {
 		for (int i = 0; i < in.length; i++) {
 			for (int j = 0; j < in.length; j++) {
 				for (int k = 0; k < in.length; k++) {
-					int ret = eval(0, in[i]);
-					ret = eval(ret, in[j]);
-					ret = eval(ret, in[k]);
-					if (!nums[ret]) {
-						res += ret;
+					int num = eval(eval(eval(0, in[i]), in[j]), in[k]);
+					if (!nums[num]) {
+						res += num;
 					}
-					nums[ret] = true;
+					nums[num] = true;
 				}
 			}
 		}
@@ -35,14 +31,14 @@ public class Y26D05 extends Day {
 		boolean[] seen = new boolean[10_000]; // pseudo set
 		ArrayDeque<Integer> stack = new ArrayDeque<>();
 		stack.push(0);
-		int ret = 0;
+		int result = 0;
 		while (!stack.isEmpty()) {
 			var num = stack.pop();
 			if (seen[num]) {
 				continue;
 			}
 			seen[num] = true;
-			ret += num;
+			result += num;
 			for (var s : in) {
 				int newNum = eval(num, s);
 				if (newNum > 9999 || seen[newNum]) {
@@ -51,7 +47,7 @@ public class Y26D05 extends Day {
 				stack.push(newNum);
 			}
 		}
-		return ret;
+		return result;
 	}
 
 	int eval(int ret, String s) {
