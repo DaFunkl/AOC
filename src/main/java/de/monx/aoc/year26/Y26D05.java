@@ -1,10 +1,7 @@
 package de.monx.aoc.year26;
 
 import java.util.ArrayDeque;
-import java.util.Arrays;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 import de.monx.aoc.util.Day;
@@ -15,53 +12,45 @@ public class Y26D05 extends Day {
 
 	@Override
 	public Object part1() {
-		Set<Integer> sols = new HashSet<>();
+		boolean[] nums = new boolean[1_000_000]; // pseudo set
+		int res = 0;
 		for (int i = 0; i < in.length; i++) {
 			for (int j = 0; j < in.length; j++) {
 				for (int k = 0; k < in.length; k++) {
-					String[] ops = { in[i], in[j], in[k] };
-					int res = evalOpts(ops);
-//					System.out.println(Arrays.toString(ops) + " -> " + res);
-					sols.add(res);
+					int ret = eval(0, in[i]);
+					ret = eval(ret, in[j]);
+					ret = eval(ret, in[k]);
+					if (!nums[ret]) {
+						res += ret;
+					}
+					nums[ret] = true;
 				}
 			}
 		}
-		return sols.parallelStream().mapToInt(Integer::valueOf).sum();
+		return res;
 	}
 
 	@Override
 	public Object part2() {
-		Set<Integer> seen = new HashSet<>();
+		boolean[] seen = new boolean[10_000]; // pseudo set
 		ArrayDeque<Integer> stack = new ArrayDeque<>();
 		stack.push(0);
+		int ret = 0;
 		while (!stack.isEmpty()) {
 			var num = stack.pop();
-			if (seen.contains(num)) {
+			if (seen[num]) {
 				continue;
 			}
-			seen.add(num);
+			seen[num] = true;
+			ret += num;
 			for (var s : in) {
 				int newNum = eval(num, s);
-				if (newNum > 9999 || seen.contains(newNum)) {
+				if (newNum > 9999 || seen[newNum]) {
 					continue;
 				}
 				stack.push(newNum);
 			}
 		}
-		return seen.parallelStream().mapToInt(Integer::valueOf).sum();
-	}
-
-	Map<String, Integer> hash = new HashMap<>();
-
-	int evalOpts(String[] ops) {
-		if (hash.containsKey(Arrays.toString(ops))) {
-			return hash.get(Arrays.toString(ops));
-		}
-		int ret = 0;
-		for (var s : ops) {
-			ret = eval(ret, s);
-		}
-		hash.put(Arrays.toString(ops), ret);
 		return ret;
 	}
 
