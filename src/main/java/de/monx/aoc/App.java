@@ -15,7 +15,7 @@ import de.monx.aoc.year26.Y26;
 
 public class App {
 	static int year = 26;
-	static int day = 05;
+	static int day = 06;
 
 	public static void main(String[] args) {
 		System.out.println("Year: " + year + ", Day: " + day);

@@ -17,7 +17,11 @@ public class IntPair extends Pair<Integer, Integer> {
 	}
 
 	public IntPair sub(IntPair o) {
-		return new IntPair(o.first - this.first, o.second - this.second);
+		return new IntPair(this.first - o.first, this.second - o.second);
+	}
+
+	public IntPair sub(int first, int second) {
+		return new IntPair(first - this.first, second - this.second);
 	}
 
 	public IntPair add(IntPair o) {
@@ -75,7 +79,19 @@ public class IntPair extends Pair<Integer, Integer> {
 	}
 
 	public IntPair mul(int o) {
-		return new IntPair(o * this.first, o * this.second);
+		return new IntPair(this.first * o, this.second * o);
+	}
+
+	public IntPair div(int o) {
+		return new IntPair(this.first / o, this.second / o);
+	}
+
+	public IntPair div(IntPair o) {
+		return new IntPair(this.first / o.first, this.second / o.second);
+	}
+
+	public IntPair rev() {
+		return new IntPair(this.second, this.first);
 	}
 
 	public void seti(IntPair o) {
